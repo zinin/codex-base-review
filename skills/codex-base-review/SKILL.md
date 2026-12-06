@@ -52,8 +52,8 @@ Spawn a **new** child with a clean context:
   - `TypeName`: `"self"`
   - `Role`: `"Base-Branch Code Reviewer"`
   - `Model`: the validated user tier (`inherit`, `flash_lite`, `flash`, or `pro`), or omit to inherit the session model and effort
-  - `Prompt`: the child prompt below
-  End the turn without polling and wait for the subagent's reply.
+  - `Prompt`: the child prompt below, with `Deliver the raw JSON object to the parent via send_message.` appended to its trailing operational line
+  End the turn without polling and wait for the subagent's reply. If the subagent goes idle without sending the JSON payload, send it one `send_message` asking it to return the JSON object.
 - **Claude Code (`Task`), Grok (`spawn_subagent`), Codex (`spawn_agent`):**
   - `subagent_type` / agent type: `general-purpose`
   - `description`: `[reviewer] base-branch vs <base_branch>`

@@ -90,10 +90,11 @@ class PluginManifestTests(unittest.TestCase):
             "TypeName",
             '"self"',
             "Role",
-            "inherit",
-            "flash_lite",
-            "flash",
-            "pro",
+            "`inherit`",
+            "`flash_lite`",
+            "`flash`",
+            "`pro`",
+            "send_message",
             "<skills>",
             "BypassSandbox",
         ):
@@ -115,7 +116,7 @@ class PluginManifestTests(unittest.TestCase):
 
         self.assertIn("agy plugin install https://github.com/zinin/codex-base-review", readme)
         for tier in ("inherit", "flash_lite", "flash", "pro"):
-            self.assertIn(tier, readme, f"README.md missing Antigravity model tier {tier!r}")
+            self.assertIn(f"`{tier}`", readme, f"README.md missing Antigravity model tier `{tier}`")
 
     @unittest.skipUnless(shutil.which("agy"), "agy CLI not installed")
     def test_agy_plugin_validate_strict(self) -> None:
