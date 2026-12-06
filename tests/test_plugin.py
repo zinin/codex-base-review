@@ -53,7 +53,7 @@ class PluginManifestTests(unittest.TestCase):
 
         for field in ("name", "version", "displayName", "description", "author", "repository", "license"):
             self.assertEqual(agy_data.get(field), claude_data.get(field), f"mismatch on {field}")
-        self.assertEqual(agy_data.get("version"), "0.1.0")
+        self.assertRegex(str(agy_data.get("version", "")), r"^\d+\.\d+\.\d+$")
 
         self.assertIn("antigravity", agy_data.get("keywords", []))
         self.assertIn("antigravity", claude_data.get("keywords", []))

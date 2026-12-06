@@ -4,14 +4,18 @@ All notable changes to codex-base-review will be documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-06
+
 ### Added
 - Native Google Antigravity (`agy` CLI and App) support: `.antigravity-plugin/plugin.json`
   manifest, `"antigravity"` keyword in `.claude-plugin/plugin.json`, and `README.md`
   install/usage instructions.
 - Antigravity orchestration in `SKILL.md`: `invoke_subagent` with `TypeName: "self"`,
   `Model` enum tier validation (`inherit`, `flash_lite`, `flash`, `pro`) with fail-fast on
-  unknown non-ref tokens, `<skills>` fallback for `SKILL_DIR`, reactive waiting without
-  polling, and standard-sandbox helper execution.
+  unknown non-ref tokens, `<skills>` fallback for `SKILL_DIR`, `send_message` JSON handoff,
+  reactive waiting without polling, and standard-sandbox helper execution.
+- Codex CLI install/usage instructions (`zinin/agent-plugins` catalog) and Apache-2.0
+  provenance/attribution (`NOTICE`, `third_party/codex/LICENSE`).
 - Automated plugin tests in `tests/test_plugin.py` (manifest schema/parity, layout and
   24 KB body ceiling guards, cross-host `SKILL.md` contract checks, provenance SHA parity,
   and `agy plugin validate . --strict` when `agy` is installed).

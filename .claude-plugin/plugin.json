@@ -1,6 +1,6 @@
 {
   "name": "codex-base-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Codex Base Review",
   "description": "Codex-style PR review against the branch this one was cut from: merge-base diff, defect-first rubric, JSON findings",
   "author": { "name": "Alexander V. Zinin", "email": "azinin@gmail.com", "url": "https://github.com/zinin" },
