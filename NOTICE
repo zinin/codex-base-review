@@ -8,7 +8,7 @@ Version 2.0. A copy of that license is in third_party/codex/LICENSE.
     OpenAI Codex
     Copyright 2025 OpenAI
 
-Material taken from the Codex CLI, as of upstream commit fcf05456bb:
+Material taken from the Codex CLI, as of upstream commit 57a86aa4a6:
 
   * skills/codex-base-review/references/rubric.md
     Verbatim, unmodified copy of codex-rs/prompts/templates/review/rubric.md.

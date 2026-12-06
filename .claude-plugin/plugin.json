@@ -6,5 +6,5 @@
   "author": { "name": "Alexander V. Zinin", "email": "azinin@gmail.com", "url": "https://github.com/zinin" },
   "repository": "https://github.com/zinin/codex-base-review",
   "license": "MIT",
-  "keywords": ["claude-code", "grok", "codex", "code-review", "merge-base", "pr-review"]
+  "keywords": ["antigravity", "claude-code", "grok", "codex", "code-review", "merge-base", "pr-review"]
 }
