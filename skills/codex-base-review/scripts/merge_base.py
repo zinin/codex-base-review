@@ -18,7 +18,7 @@ USER_PROMPT = (
 USER_PROMPT_BACKUP = (
     "Review the code changes against the base branch '{branch}'. "
     "Start by finding the merge diff between the current branch and {branch}'s upstream "
-    'e.g. (`git merge-base HEAD "$(git rev-parse --abbrev-ref \'{branch}@{{upstream}}\')"`, '
+    'e.g. (`git merge-base HEAD "$(git rev-parse --abbrev-ref "{branch}@{{upstream}}")"`), '
     "then run `git diff` against that SHA to see what changes we would merge into the "
     "{branch} branch. Provide prioritized, actionable findings."
 )

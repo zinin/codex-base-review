@@ -3,15 +3,25 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 HELPER = ROOT / "skills/codex-base-review/scripts/merge_base.py"
+
+
+def load_merge_base_module() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("codex_base_review_merge_base", HELPER)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def run(cwd: Path, args: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -145,6 +155,50 @@ class MergeBaseTests(unittest.TestCase):
             diff = git(repo, "diff", payload["merge_base_sha"])
             self.assertIn("a - b", diff)
             self.assertNotIn("moved", diff)
+
+    def test_build_user_prompt_matches_upstream_codex_templates(self) -> None:
+        mod = load_merge_base_module()
+        self.assertEqual(
+            mod.build_user_prompt("main", "abc1234"),
+            "Review the code changes against the base branch 'main'. "
+            "The merge base commit for this comparison is abc1234. "
+            "Run `git diff abc1234` to inspect the changes relative to main. "
+            "Provide prioritized, actionable findings.",
+        )
+        self.assertEqual(
+            mod.build_user_prompt("main", None),
+            "Review the code changes against the base branch 'main'. "
+            "Start by finding the merge diff between the current branch and main's upstream "
+            'e.g. (`git merge-base HEAD "$(git rev-parse --abbrev-ref "main@{upstream}")"`), '
+            "then run `git diff` against that SHA to see what changes we would merge into the "
+            "main branch. Provide prioritized, actionable findings.",
+        )
+
+    def test_unrelated_histories_uses_backup_prompt(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            init_repo(repo)
+            (repo / "a.txt").write_text("base\n", encoding="utf-8")
+            run(repo, ["git", "add", "a.txt"])
+            run(repo, ["git", "commit", "-m", "develop commit"])
+            run(repo, ["git", "checkout", "--orphan", "unrelated"])
+            run(repo, ["git", "rm", "-rf", "."])
+            (repo / "b.txt").write_text("other\n", encoding="utf-8")
+            run(repo, ["git", "add", "b.txt"])
+            run(repo, ["git", "commit", "-m", "unrelated commit"])
+
+            code, payload = helper(repo, ["--branch", "develop"])
+            self.assertEqual(code, 0, payload)
+            assert isinstance(payload, dict)
+            self.assertEqual(payload["base_branch"], "develop")
+            self.assertEqual(payload["detection"], "explicit")
+            self.assertIsNone(payload["merge_base_sha"])
+            self.assertFalse(payload["empty"])
+            self.assertIn(
+                '(`git merge-base HEAD "$(git rev-parse --abbrev-ref "develop@{upstream}")"`), then run',
+                payload["user_prompt"],
+            )
 
 
 if __name__ == "__main__":
