@@ -4,6 +4,24 @@ All notable changes to codex-base-review will be documented here.
 
 ## [Unreleased]
 
+### Added
+- Native Google Antigravity (`agy` CLI and App) support: `.antigravity-plugin/plugin.json`
+  manifest, `"antigravity"` keyword in `.claude-plugin/plugin.json`, and `README.md`
+  install/usage instructions.
+- Antigravity orchestration in `SKILL.md`: `invoke_subagent` with `TypeName: "self"`,
+  `Model` enum tier validation (`inherit`, `flash_lite`, `flash`, `pro`) with fail-fast on
+  unknown non-ref tokens, `<skills>` fallback for `SKILL_DIR`, reactive waiting without
+  polling, and standard-sandbox helper execution.
+- Automated plugin tests in `tests/test_plugin.py` (manifest schema/parity, layout and
+  24 KB body ceiling guards, cross-host `SKILL.md` contract checks, provenance SHA parity,
+  and `agy plugin validate . --strict` when `agy` is installed).
+
+### Fixed
+- `USER_PROMPT_BACKUP` in `scripts/merge_base.py` now matches upstream Codex
+  `BASE_BRANCH_PROMPT_BACKUP` verbatim (double quotes around `"{branch}@{upstream}"` and
+  closing parenthesis before `, then run`); verified upstream Codex parity at commit
+  `57a86aa4a6`.
+
 ## [0.1.0] - 2026-09-17
 
 ### Added

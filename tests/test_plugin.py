@@ -15,6 +15,8 @@ CLAUDE_MANIFEST = ROOT / ".claude-plugin/plugin.json"
 AGY_MANIFEST = ROOT / ".antigravity-plugin/plugin.json"
 SKILL_MD = ROOT / "skills/codex-base-review/SKILL.md"
 RUBRIC_MD = ROOT / "skills/codex-base-review/references/rubric.md"
+README_MD = ROOT / "README.md"
+NOTICE_FILE = ROOT / "NOTICE"
 
 AGY_ALLOWED_KEYS = {
     "$schema",
@@ -101,6 +103,19 @@ class PluginManifestTests(unittest.TestCase):
             "without polling" in lowered or "do not poll" in lowered,
             "SKILL.md must instruct Antigravity orchestrator to wait without polling",
         )
+
+    def test_provenance_sha_and_agy_docs_in_sync(self) -> None:
+        readme = README_MD.read_text(encoding="utf-8")
+        notice = NOTICE_FILE.read_text(encoding="utf-8")
+
+        self.assertIn("57a86aa4a6", readme)
+        self.assertIn("57a86aa4a6", notice)
+        self.assertNotIn("fcf05456bb", readme)
+        self.assertNotIn("fcf05456bb", notice)
+
+        self.assertIn("agy plugin install https://github.com/zinin/codex-base-review", readme)
+        for tier in ("inherit", "flash_lite", "flash", "pro"):
+            self.assertIn(tier, readme, f"README.md missing Antigravity model tier {tier!r}")
 
     @unittest.skipUnless(shutil.which("agy"), "agy CLI not installed")
     def test_agy_plugin_validate_strict(self) -> None:
