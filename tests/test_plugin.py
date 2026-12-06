@@ -78,6 +78,30 @@ class PluginManifestTests(unittest.TestCase):
         self.assertTrue(rubric_text.startswith("# Review guidelines:"))
         self.assertTrue(rubric_text.endswith("* Do not generate a PR fix."))
 
+    def test_skill_md_covers_all_hosts_and_agy_constraints(self) -> None:
+        text = SKILL_MD.read_text(encoding="utf-8")
+        for token in (
+            "Task",
+            "spawn_subagent",
+            "spawn_agent",
+            "invoke_subagent",
+            "TypeName",
+            '"self"',
+            "Role",
+            "inherit",
+            "flash_lite",
+            "flash",
+            "pro",
+            "<skills>",
+            "BypassSandbox",
+        ):
+            self.assertIn(token, text, f"missing expected contract token {token!r} in SKILL.md")
+        lowered = text.lower()
+        self.assertTrue(
+            "without polling" in lowered or "do not poll" in lowered,
+            "SKILL.md must instruct Antigravity orchestrator to wait without polling",
+        )
+
     @unittest.skipUnless(shutil.which("agy"), "agy CLI not installed")
     def test_agy_plugin_validate_strict(self) -> None:
         agy = shutil.which("agy")
